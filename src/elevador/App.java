@@ -1,7 +1,7 @@
 package elevador;
 
 import elevador.estrategia.EstrategiaAtendimento;
-import elevador.estrategia.EstrategiaFCFS;
+import elevador.estrategia.EstrategiaSSTF;
 import elevador.iterator.ColecaoRequisicoes;
 import elevador.iterator.ColecaoRequisicoesPadrao;
 import elevador.iterator.IteratorRequisicoes;
@@ -20,7 +20,7 @@ public class App {
 
         int andarAtual = 5;
 
-        EstrategiaAtendimento estrategia = new EstrategiaFCFS();
+        EstrategiaAtendimento estrategia = new EstrategiaSSTF();
 
         System.out.println("Elevador começa no andar: " +  andarAtual);
 
