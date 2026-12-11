@@ -1,8 +1,8 @@
 package elevador.modelo;
 
 public enum Direcao {
-    SUBIR("↑", 1),
-    DESCER("↓", -1),
+    SUBIR("^", 1),
+    DESCER("v", -1),
     NENHUMA("", 0);
 
     private final String simbolo;

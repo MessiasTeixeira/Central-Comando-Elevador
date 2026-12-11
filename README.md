@@ -117,6 +117,7 @@ Com o cenário base do enunciado (10 andares, elevador no 5, requisições 8, 3�
 
 - O enunciado lista o estado inicial como [1, 8, 3↑, 7↓], mas os exemplos usam a ordem de chegada 8, 3↑, 1, 7↓. Usamos 8, 3↑, 1, 7↓, que é a que bate com a tabela do FCFS.
 - No SSTF, quando duas requisições estão à mesma distância, o elevador prefere subir. O enunciado não define isso, e é o que reproduz a tabela.
+- No console, o botão de subir aparece como `^` e o de descer como `v` (por exemplo, `3^` e `7v`). Com as setas ↑ e ↓, alguns terminais do Windows e algumas IDEs mostravam `?` no lugar delas.
 - O SCAN vai até o último andar antes de inverter, como na tabela do enunciado, e atende as chamadas do caminho mesmo que a seta seja do outro sentido (para no 7↓ subindo). Parado e sem sentido, ele começa subindo se houver chamada acima.
 - A carga do elevador é qualquer volume (uma pessoa, um piano, uma caixa), com nome e peso. Os volumes entram e saem com o elevador parado, e na sobrecarga sai o último que entrou.
 

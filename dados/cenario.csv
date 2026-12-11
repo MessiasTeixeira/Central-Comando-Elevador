@@ -9,7 +9,7 @@ PAVIMENTO;4;SUBIR
 PAINEL
 EXECUTAR
 
-ETAPA;Cenário base com FCFS (req. 13 e 14);Chegam 8, 3↑, 1 e 7↓ com o elevador no 5. Esperado: 5→8→3→1→7 = 16.
+ETAPA;Cenário base com FCFS (req. 13 e 14);Chegam 8, 3^ (botão de subir), 1 e 7v (botão de descer) com o elevador no 5. O enunciado prevê o trajeto 5 -> 8 -> 3 -> 1 -> 7, percorrendo 16 andares.
 ALGORITMO;FCFS
 CABINE;8
 PAVIMENTO;3;SUBIR
@@ -18,7 +18,7 @@ PAVIMENTO;7;DESCER
 PAINEL
 EXECUTAR
 
-ETAPA;Cenário base com SSTF (req. 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. Esperado: 5→7→8→3→1 = 10.
+ETAPA;Cenário base com SSTF (req. 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. O enunciado prevê o trajeto 5 -> 7 -> 8 -> 3 -> 1, percorrendo 10 andares.
 CABINE;5
 EXECUTAR
 ALGORITMO;SSTF
@@ -29,7 +29,7 @@ PAVIMENTO;7;DESCER
 PAINEL
 EXECUTAR
 
-ETAPA;Cenário base com SCAN (req. 12, 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. Esperado: 5→7→8→9→3→1 = 12.
+ETAPA;Cenário base com SCAN (req. 12, 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. O enunciado prevê o trajeto 5 -> 7 -> 8 -> 9 -> 3 -> 1, percorrendo 12 andares.
 CABINE;5
 EXECUTAR
 ALGORITMO;SCAN
