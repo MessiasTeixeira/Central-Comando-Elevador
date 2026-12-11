@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Scanner;
 
 public class App {
 
@@ -40,8 +41,9 @@ public class App {
             Elevador elevador = new Elevador(andares, EstrategiaEscalonamento.criar(algoritmo), motor);
             elevador.inscrever(painel);
 
-            Simulacao simulacao = new Simulacao(elevador);
+            Simulacao simulacao = new Simulacao(elevador, new Scanner(System.in));
             simulacao.executar(Path.of("dados/cenario.csv"));
+            simulacao.executarInterativo();
         } catch (IOException e) {
             painel.atualizar("Erro: não foi possível ler os arquivos da pasta dados.");
         } catch (IllegalArgumentException e) {

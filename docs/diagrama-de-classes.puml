@@ -42,6 +42,7 @@ class Requisicao <<record>> {
 
 class Simulacao {
   + executar(arquivo : Path)
+  + executarInterativo()
 }
 
 package "State" {

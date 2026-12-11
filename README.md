@@ -22,10 +22,14 @@ java -cp out elevador.App
 
 Para rodar pela IDE, use a classe `elevador.App` com a pasta do projeto como diretório de trabalho (os CSVs ficam na pasta `dados`).
 
+A simulação para entre uma etapa e outra: aperte Enter para ver a próxima. Depois da última etapa, o programa entra no modo interativo, em que dá para digitar comandos no mesmo formato do `cenario.csv` (por exemplo `CABINE;5`, `PAVIMENTO;3;SUBIR`, `ENTRA;Ana;70`, `ALGORITMO;SSTF`, `EXECUTAR`). Digite `SAIR` para terminar.
+
+Para começar com outro algoritmo, troque o valor da linha `algoritmo` em `dados/configuracao.csv` (`FCFS`, `SSTF` ou `SCAN`). Não é preciso mexer no código.
+
 ## Como funciona
 
 1. O `App` lê `dados/configuracao.csv` (número de andares, capacidade e algoritmo inicial) e monta o motor e o `Elevador`, que faz o papel da central de comando.
-2. A `Simulacao` lê `dados/cenario.csv` e executa uma linha por vez. Os botões viram comandos; as outras linhas (trocar algoritmo, entrar e sair volumes, avançar a simulação) chamam o elevador direto.
+2. A `Simulacao` lê `dados/cenario.csv` e executa uma linha por vez, esperando um Enter entre as etapas. No fim, ela passa a ler os comandos digitados no teclado (modo interativo), com as mesmas regras do CSV. Os botões viram comandos; as outras linhas (trocar algoritmo, entrar e sair volumes, avançar a simulação) chamam o elevador direto.
 3. O `Elevador` guarda as requisições numa `ListaDeRequisicoes` e repassa o trabalho para o seu estado atual (parado, subindo ou descendo). Cada passo da simulação move o elevador um andar.
 4. Para saber a próxima parada, o elevador pede à lista de requisições um iterador, e a lista usa a estratégia de escalonamento para decidir qual iterador criar.
 5. Tudo o que acontece é avisado ao painel, que é o único que escreve no console.
@@ -111,7 +115,7 @@ Com o cenário base do enunciado (10 andares, elevador no 5, requisições 8, 3�
 
 - E1: a configuração e o cenário são carregados de `dados/configuracao.csv` e `dados/cenario.csv`.
 - E2: basta o JDK 17+, sem bibliotecas nem Maven, e os scripts compilam e executam com um comando.
-- E3: a simulação é dividida em 9 etapas numeradas, cada uma com os requisitos que demonstra.
+- E3: a simulação é dividida em 9 etapas numeradas, cada uma com os requisitos que demonstra, e para entre elas para dar tempo de ler. Depois, o modo interativo permite testar outros casos sem editar o CSV.
 
 ## Decisões que tomamos
 
