@@ -1,0 +1,149 @@
+@startuml diagrama-de-classes
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+title Central de Comando de Elevador
+
+class Elevador {
+  - totalDeAndares : int
+  - andar : int
+  - portaAberta : boolean
+  - requisicoes : ListaDeRequisicoes
+  - carga : Carga
+  - estado : EstadoElevador
+  - estrategia : EstrategiaEscalonamento
+  - motor : Motor
+  + setEstrategia(estrategia)
+  + apertarBotaoDaCabine(andar : int)
+  + apertarBotaoDoPavimento(andar : int, botao : Direcao)
+  + abrirPorta()
+  + fecharPorta()
+  + passo()
+  + entrar(nome : String, pesoKg : int)
+  + sair(nome : String)
+}
+
+class Carga {
+  - itens : Map<String, Integer>
+  + entrar(nome : String, pesoKg : int)
+  + sair(nome : String)
+  + tirarUltimo() : String
+  + pesoTotalKg() : int
+}
+
+class Requisicao <<record>> {
+  andar : int
+  botao : Direcao
+}
+
+class Simulacao {
+  + executar(arquivo : Path)
+}
+
+package "State" {
+  interface EstadoElevador {
+    + passo(elevador)
+    + abrirPorta(elevador)
+    + fecharPorta(elevador)
+  }
+  class EstadoParado
+  class EstadoSubindo
+  class EstadoDescendo
+}
+
+package "Strategy" {
+  interface EstrategiaEscalonamento {
+    + nome() : String
+    + criarIterador(requisicoes, andarAtual, sentido) : Iterator<Requisicao>
+    + {static} criar(nome : String) : EstrategiaEscalonamento
+  }
+  class EstrategiaFcfs
+  class EstrategiaSstf
+  class EstrategiaScan
+}
+
+package "Iterator" {
+  class ListaDeRequisicoes {
+    - requisicoes : Set<Requisicao>
+    + adicionar(requisicao) : boolean
+    + retirarDoAndar(andar : int)
+    + criarIterador(estrategia, andarAtual, sentido) : Iterator<Requisicao>
+  }
+  class IteradorFcfs
+  class IteradorSstf
+  class IteradorScan
+}
+
+package "Command" {
+  interface Comando {
+    + executar()
+  }
+  class BotaoDaCabine
+  class BotaoDoPavimento
+  class BotaoAbrirPorta
+  class BotaoFecharPorta
+}
+
+package "Observer" {
+  abstract class Publicadora {
+    - assinantes : List<Assinante>
+    + inscrever(assinante)
+    + desinscrever(assinante)
+    + notificarAssinantes(mensagem : String)
+  }
+  interface Assinante {
+    + atualizar(mensagem : String)
+    + atualizarPainel(requisicoes, situacao, andar, portaAberta)
+  }
+  class Painel
+}
+
+package "Proxy" {
+  interface Motor {
+    + partir(sentido : Direcao, pesoKg : int)
+    + deslocarUmAndar(andarAtual : int) : int
+  }
+  class MotorReal
+  class MotorProxy {
+    - capacidadeKg : int
+  }
+}
+
+Elevador --> EstadoElevador
+EstadoElevador <|.. EstadoParado
+EstadoElevador <|.. EstadoSubindo
+EstadoElevador <|.. EstadoDescendo
+
+Elevador --> EstrategiaEscalonamento
+EstrategiaEscalonamento <|.. EstrategiaFcfs
+EstrategiaEscalonamento <|.. EstrategiaSstf
+EstrategiaEscalonamento <|.. EstrategiaScan
+Elevador --> ListaDeRequisicoes
+Elevador --> Carga
+ListaDeRequisicoes o-- Requisicao
+ListaDeRequisicoes ..> EstrategiaEscalonamento : pede o iterador
+EstrategiaFcfs ..> IteradorFcfs : cria
+EstrategiaSstf ..> IteradorSstf : cria
+EstrategiaScan ..> IteradorScan : cria
+
+Simulacao ..> Comando : executa
+Comando <|.. BotaoDaCabine
+Comando <|.. BotaoDoPavimento
+Comando <|.. BotaoAbrirPorta
+Comando <|.. BotaoFecharPorta
+BotaoDaCabine --> Elevador
+Simulacao --> Elevador
+
+Publicadora <|-- Elevador
+Publicadora --> Assinante : notifica
+Assinante <|.. Painel
+
+Elevador --> Motor
+Motor <|.. MotorReal
+Motor <|.. MotorProxy
+MotorProxy --> MotorReal
+
+@enduml
