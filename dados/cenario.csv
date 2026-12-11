@@ -1,0 +1,80 @@
+comando;argumento1;argumento2;argumento3;argumento4
+ETAPA;Inicialização (req. 1, 4 e 5);Elevador parado no térreo com a porta aberta.
+PAINEL
+
+ETAPA;Primeira viagem (req. 2, 3, 6 a 12 e 15);Cabine marca 5 e 2, pavimento 4 chama para subir.
+CABINE;5
+CABINE;2
+PAVIMENTO;4;SUBIR
+PAINEL
+EXECUTAR
+
+ETAPA;Cenário base com FCFS (req. 13 e 14);Chegam 8, 3↑, 1 e 7↓ com o elevador no 5. Esperado: 5→8→3→1→7 = 16.
+ALGORITMO;FCFS
+CABINE;8
+PAVIMENTO;3;SUBIR
+CABINE;1
+PAVIMENTO;7;DESCER
+PAINEL
+EXECUTAR
+
+ETAPA;Cenário base com SSTF (req. 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. Esperado: 5→7→8→3→1 = 10.
+CABINE;5
+EXECUTAR
+ALGORITMO;SSTF
+CABINE;8
+PAVIMENTO;3;SUBIR
+CABINE;1
+PAVIMENTO;7;DESCER
+PAINEL
+EXECUTAR
+
+ETAPA;Cenário base com SCAN (req. 12, 13 e 14);O elevador volta ao 5 e recebe as mesmas requisições. Esperado: 5→7→8→9→3→1 = 12.
+CABINE;5
+EXECUTAR
+ALGORITMO;SCAN
+CABINE;8
+PAVIMENTO;3;SUBIR
+CABINE;1
+PAVIMENTO;7;DESCER
+PAINEL
+EXECUTAR
+
+ETAPA;Troca de algoritmo em movimento (req. 14);Sai com FCFS para o 9. No 4º andar troca para SCAN e chega uma chamada no 6.
+ALGORITMO;FCFS
+CABINE;9
+PAVIMENTO;2;SUBIR
+PASSO;4
+ALGORITMO;SCAN
+PAVIMENTO;6;DESCER
+EXECUTAR
+
+ETAPA;Botões de porta (req. 3, 5, 7 e 8);Os botões de abrir e fechar dependem do estado do elevador.
+FECHAR_PORTA
+ABRIR_PORTA
+CABINE;6
+FECHAR_PORTA
+PASSO;1
+ABRIR_PORTA
+FECHAR_PORTA
+EXECUTAR
+
+ETAPA;Sobrecarga (req. 16);Capacidade de 600 kg. O elevador desce ao térreo, onde Ana, Bruno e um piano entram.
+CABINE;0
+EXECUTAR
+ENTRA;Ana;70
+ENTRA;Bruno;90
+ENTRA;Piano;480
+CABINE;7
+EXECUTAR
+SAI;Ana
+SAI;Bruno
+
+ETAPA;Erros (tratamento de exceções);Comandos inválidos mostram o erro e a simulação continua.
+CABINE;15
+PAVIMENTO;0;DESCER
+PAVIMENTO;9;SUBIR
+SAI;Carlos
+ALGORITMO;LOOK
+CABINE;dez
+PAINEL
