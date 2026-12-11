@@ -6,7 +6,7 @@
 | Disciplina | Padrões de Projeto de Software |
 | Período | 5º |
 | Professor | Alex Sandro da Cunha Rêgo |
-| Equipe 5 | Caio Mayan, Messias e Erick |
+| Equipe 5 | Caio Mayan, Messias dos Santos e Erick Felipe |
 
 ## Sobre o projeto
 
@@ -207,6 +207,6 @@ Isso pedia um padrão que ainda não usávamos: o Proxy. O `MotorProxy` controla
 
 | Integrante | Padrões | Partes |
 |---|---|---|
-| Caio | State e Proxy | `Elevador`, estados, `Carga` e motor |
-| Messias | Strategy e Iterator | algoritmos, iteradores, CSVs e diagrama |
-| Erick | Command e Observer | botões, painel, simulação, scripts e README |
+| Caio Mayan | State e Proxy | `Elevador`, estados, `Carga` e motor |
+| Messias dos Santos | Strategy e Iterator | algoritmos, iteradores, CSVs e diagrama |
+| Erick Felipe | Command e Observer | botões, painel, simulação, scripts e README |
