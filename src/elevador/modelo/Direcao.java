@@ -20,14 +20,4 @@ public enum Direcao {
     public int passo() {
         return passo;
     }
-
-    public static Direcao entre(int origem, int destino) {
-        if (destino > origem) {
-            return SUBIR;
-        }
-        if (destino < origem) {
-            return DESCER;
-        }
-        return NENHUMA;
-    }
 }

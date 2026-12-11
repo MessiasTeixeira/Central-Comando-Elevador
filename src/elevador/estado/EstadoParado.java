@@ -21,7 +21,10 @@ class EstadoParado implements EstadoElevador {
         if (proxima == null) {
             return;
         }
-        Direcao sentido = Direcao.entre(elevador.getAndar(), elevador.alvo(proxima));
+        Direcao sentido = Direcao.DESCER;
+        if (elevador.alvo(proxima) > elevador.getAndar()) {
+            sentido = Direcao.SUBIR;
+        }
         try {
             elevador.iniciarMovimento(sentido);
             elevador.notificarAssinantes("Porta fechada. Partindo do andar " + elevador.getAndar() + ".");
