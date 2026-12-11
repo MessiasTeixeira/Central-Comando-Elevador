@@ -27,7 +27,8 @@ class Elevador {
 }
 
 class Carga {
-  - itens : Map<String, Integer>
+  - nomes : List<String>
+  - pesos : List<Integer>
   + entrar(nome : String, pesoKg : int)
   + sair(nome : String)
   + tirarUltimo() : String
@@ -55,22 +56,29 @@ package "State" {
 }
 
 package "Strategy" {
-  interface EstrategiaEscalonamento {
-    + nome() : String
-    + criarIterador(requisicoes, andarAtual, sentido) : Iterator<Requisicao>
+  abstract class EstrategiaEscalonamento {
+    + {abstract} nome() : String
+    + {abstract} criarIterador(requisicoes, andarAtual, sentido) : Iterador
+    + alvoDoDeslocamento(proxima, andarAtual, sentido, ultimoAndar) : int
     + {static} criar(nome : String) : EstrategiaEscalonamento
   }
   class EstrategiaFcfs
   class EstrategiaSstf
-  class EstrategiaScan
+  class EstrategiaScan {
+    + alvoDoDeslocamento(proxima, andarAtual, sentido, ultimoAndar) : int
+  }
 }
 
 package "Iterator" {
   class ListaDeRequisicoes {
-    - requisicoes : Set<Requisicao>
+    - requisicoes : List<Requisicao>
     + adicionar(requisicao) : boolean
     + retirarDoAndar(andar : int)
-    + criarIterador(estrategia, andarAtual, sentido) : Iterator<Requisicao>
+    + criarIterador(estrategia, andarAtual, sentido) : Iterador
+  }
+  interface Iterador {
+    + temProximo() : boolean
+    + proximo() : Requisicao
   }
   class IteradorFcfs
   class IteradorSstf
@@ -118,9 +126,9 @@ EstadoElevador <|.. EstadoSubindo
 EstadoElevador <|.. EstadoDescendo
 
 Elevador --> EstrategiaEscalonamento
-EstrategiaEscalonamento <|.. EstrategiaFcfs
-EstrategiaEscalonamento <|.. EstrategiaSstf
-EstrategiaEscalonamento <|.. EstrategiaScan
+EstrategiaEscalonamento <|-- EstrategiaFcfs
+EstrategiaEscalonamento <|-- EstrategiaSstf
+EstrategiaEscalonamento <|-- EstrategiaScan
 Elevador --> ListaDeRequisicoes
 Elevador --> Carga
 ListaDeRequisicoes o-- Requisicao
@@ -128,6 +136,9 @@ ListaDeRequisicoes ..> EstrategiaEscalonamento : pede o iterador
 EstrategiaFcfs ..> IteradorFcfs : cria
 EstrategiaSstf ..> IteradorSstf : cria
 EstrategiaScan ..> IteradorScan : cria
+Iterador <|.. IteradorFcfs
+Iterador <|.. IteradorSstf
+Iterador <|.. IteradorScan
 
 Simulacao ..> Comando : executa
 Comando <|.. BotaoDaCabine

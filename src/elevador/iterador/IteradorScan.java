@@ -3,10 +3,9 @@ package elevador.iterador;
 import elevador.modelo.Direcao;
 import elevador.modelo.Requisicao;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
-public class IteradorScan implements Iterator<Requisicao> {
+public class IteradorScan implements Iterador {
 
     private final List<Requisicao> ordem = new ArrayList<>();
     private int posicao;
@@ -35,16 +34,16 @@ public class IteradorScan implements Iterator<Requisicao> {
     }
 
     @Override
-    public boolean hasNext() {
+    public boolean temProximo() {
         return posicao < ordem.size();
     }
 
     @Override
-    public Requisicao next() {
+    public Requisicao proximo() {
         return ordem.get(posicao++);
     }
 
-    private static boolean temAlgumaAcima(List<Requisicao> requisicoes, int andarAtual) {
+    private boolean temAlgumaAcima(List<Requisicao> requisicoes, int andarAtual) {
         for (Requisicao requisicao : requisicoes) {
             if (requisicao.andar() >= andarAtual) {
                 return true;

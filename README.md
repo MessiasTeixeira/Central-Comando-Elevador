@@ -41,7 +41,7 @@ src/elevador/
 ├── modelo/             Direcao, Requisicao, Carga (os volumes a bordo e o peso total) e ElevadorException
 ├── estado/             State: Elevador (o contexto), EstadoElevador, EstadoParado, EstadoSubindo e EstadoDescendo
 ├── estrategia/         Strategy: EstrategiaEscalonamento, EstrategiaFcfs, EstrategiaSstf e EstrategiaScan
-├── iterador/           Iterator: ListaDeRequisicoes (a coleção), IteradorFcfs, IteradorSstf e IteradorScan
+├── iterador/           Iterator: Iterador (a interface), ListaDeRequisicoes (a coleção), IteradorFcfs, IteradorSstf e IteradorScan
 ├── comando/            Command: Comando, BotaoDaCabine, BotaoDoPavimento, BotaoAbrirPorta e BotaoFecharPorta
 ├── observador/         Observer: Publicadora, Assinante e Painel
 └── proxy/              Proxy: Motor, MotorReal, MotorProxy e SobrecargaException
@@ -61,9 +61,9 @@ O diagrama foi feito em PlantUML (fonte em [docs/diagrama-de-classes.puml](docs/
 
 **State.** O elevador muda de comportamento conforme está parado ou em movimento, então cada situação é um estado: `EstadoParado`, `EstadoSubindo` e `EstadoDescendo`, que implementam `EstadoElevador`. O `Elevador` guarda o estado atual e repassa para ele as ações de passo, abrir porta e fechar porta. Parado significa porta aberta. Ao partir, o estado parado escolhe o sentido, a porta fecha e o elevador passa para subindo ou descendo; ao chegar ao destino, a porta abre e ele volta a ficar parado. Por isso a porta abre e fecha sozinha, e o botão de abrir não funciona com o elevador andando.
 
-**Strategy.** Os algoritmos de escalonamento são as classes `EstrategiaFcfs`, `EstrategiaSstf` e `EstrategiaScan`, que implementam `EstrategiaEscalonamento`. O `Elevador` só conhece a interface. O algoritmo inicial vem da configuração e pode ser trocado durante a simulação com `setEstrategia`. O método `EstrategiaEscalonamento.criar` transforma o nome escrito no CSV no objeto certo.
+**Strategy.** Os algoritmos de escalonamento são as classes `EstrategiaFcfs`, `EstrategiaSstf` e `EstrategiaScan`, que herdam da classe abstrata `EstrategiaEscalonamento`. O `Elevador` só conhece a classe abstrata. O algoritmo inicial vem da configuração e pode ser trocado durante a simulação com `setEstrategia`. O método `EstrategiaEscalonamento.criar` transforma o nome escrito no CSV no objeto certo. O SCAN sobrescreve `alvoDoDeslocamento` para ir até o último andar antes de inverter; os outros usam o da classe abstrata.
 
-**Iterator.** A coleção do padrão é a `ListaDeRequisicoes`, que guarda as requisições em ordem de chegada e sem repetidas (`LinkedHashSet`). O método `criarIterador` devolve um iterador que percorre as requisições na ordem do algoritmo atual, e cada estratégia diz qual é o seu: `IteradorFcfs` segue a ordem de chegada, `IteradorSstf` vai sempre para a mais próxima e `IteradorScan` atende primeiro tudo o que está no sentido atual. O iterador só percorre a lista; quem remove requisições e move o elevador é o `Elevador`. Como o andar, o sentido e a lista mudam durante a viagem, o elevador cria um iterador novo a cada andar e usa o primeiro elemento como próxima parada. O iterador percorre uma cópia, então a lista pode mudar durante a viagem sem afetar quem está percorrendo.
+**Iterator.** A coleção do padrão é a `ListaDeRequisicoes`, que guarda as requisições em ordem de chegada e sem repetidas (um `ArrayList` que não aceita requisição igual). Criamos a nossa própria interface `Iterador`, com `temProximo()` e `proximo()`, em vez de usar a do Java. O método `criarIterador` devolve um iterador que percorre as requisições na ordem do algoritmo atual, e cada estratégia diz qual é o seu: `IteradorFcfs` segue a ordem de chegada, `IteradorSstf` vai sempre para a mais próxima e `IteradorScan` atende primeiro tudo o que está no sentido atual. O iterador só percorre a lista; quem remove requisições e move o elevador é o `Elevador`. Como o andar, o sentido e a lista mudam durante a viagem, o elevador cria um iterador novo a cada andar e usa o primeiro elemento como próxima parada. O iterador percorre uma cópia, então a lista pode mudar durante a viagem sem afetar quem está percorrendo.
 
 **Command.** Os botões da cabine (andar, abrir porta e fechar porta) e os botões dos pavimentos (subir e descer) são comandos: `BotaoDaCabine`, `BotaoAbrirPorta`, `BotaoFecharPorta` e `BotaoDoPavimento`, que implementam `Comando`. A `Simulacao` cria o botão a partir da linha do CSV e chama `executar()`, sem saber o que cada botão faz no elevador.
 
@@ -88,7 +88,7 @@ O diagrama foi feito em PlantUML (fonte em [docs/diagrama-de-classes.puml](docs/
 | 11 | Linha `PAVIMENTO` com `SUBIR` ou `DESCER`. O térreo não tem botão de descer e o último andar não tem botão de subir. |
 | 12 | Comportamento do SCAN, que é o algoritmo inicial na configuração. |
 | 13 | FCFS, SSTF e SCAN, testados com o cenário base do enunciado. |
-| 14 | O algoritmo vem da configuração e pode ser trocado durante a simulação (etapa 6), sem mudar o código do `Elevador` (a central de comando), que só conhece a interface `EstrategiaEscalonamento`. |
+| 14 | O algoritmo vem da configuração e pode ser trocado durante a simulação (etapa 6), sem mudar o código do `Elevador` (a central de comando), que só conhece a classe abstrata `EstrategiaEscalonamento`. |
 | 15 | Quando as requisições acabam, o elevador fica parado no andar em que está. |
 | 16 | Requisito novo, descrito logo abaixo: capacidade máxima de carga (Proxy, etapa 8). |
 
@@ -98,7 +98,7 @@ Com o cenário base do enunciado (10 andares, elevador no 5, requisições 8, 3�
 
 ## Requisitos não funcionais
 
-- **SOLID.** Cada classe tem uma responsabilidade (o `Painel` só mostra, a `Carga` só soma o peso, a `Simulacao` só lê o roteiro). As partes que variam ficam atrás de interfaces (`EstrategiaEscalonamento`, `EstadoElevador`, `Motor`, `Assinante`, `Comando`), então dá para criar um algoritmo, um estado ou uma tela nova sem mexer no `Elevador` (aberto/fechado). O `Elevador` depende dessas interfaces, não das classes concretas de algoritmo, motor ou tela.
+- **SOLID.** Cada classe tem uma responsabilidade (o `Painel` só mostra, a `Carga` só soma o peso, a `Simulacao` só lê o roteiro). As partes que variam ficam atrás de abstrações (`EstrategiaEscalonamento`, `Iterador`, `EstadoElevador`, `Motor`, `Assinante`, `Comando`), então dá para criar um algoritmo, um estado ou uma tela nova sem mexer no `Elevador` (aberto/fechado). O `Elevador` depende dessas abstrações, não das classes concretas de algoritmo, motor ou tela.
 - **Encapsulamento.** Os atributos são privados. Os métodos que só os estados usam (`parar()`, `moverUmAndar()`, `iniciarMovimento()`) não são públicos: ficam visíveis só no pacote `estado`.
 - **Exceções.** Os erros do sistema são `ElevadorException`: andar que não existe, botão que não existe (descer no térreo, subir no último andar), volume que não está no elevador. A `SobrecargaException` herda dela e é tratada pelo estado parado. Na simulação, um erro é mostrado e a simulação continua; uma linha errada no CSV mostra "linha N inválida".
 - **Reuso.** A `Publicadora` serve para qualquer classe que precise avisar assinantes. Os botões, as estratégias e os iteradores são intercambiáveis porque implementam a mesma interface.

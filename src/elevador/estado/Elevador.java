@@ -1,6 +1,7 @@
 package elevador.estado;
 
 import elevador.estrategia.EstrategiaEscalonamento;
+import elevador.iterador.Iterador;
 import elevador.iterador.ListaDeRequisicoes;
 import elevador.modelo.Carga;
 import elevador.modelo.Direcao;
@@ -8,7 +9,6 @@ import elevador.modelo.ElevadorException;
 import elevador.modelo.Requisicao;
 import elevador.observador.Publicadora;
 import elevador.proxy.Motor;
-import java.util.Iterator;
 
 public class Elevador extends Publicadora {
 
@@ -103,9 +103,9 @@ public class Elevador extends Publicadora {
     }
 
     Requisicao proximaParada() {
-        Iterator<Requisicao> iterador = requisicoes.criarIterador(estrategia, andar, sentido);
-        if (iterador.hasNext()) {
-            return iterador.next();
+        Iterador iterador = requisicoes.criarIterador(estrategia, andar, sentido);
+        if (iterador.temProximo()) {
+            return iterador.proximo();
         }
         return null;
     }

@@ -1,17 +1,17 @@
 package elevador.estrategia;
 
+import elevador.iterador.Iterador;
 import elevador.modelo.Direcao;
 import elevador.modelo.Requisicao;
-import java.util.Iterator;
 import java.util.List;
 
-public interface EstrategiaEscalonamento {
+public abstract class EstrategiaEscalonamento {
 
-    String nome();
+    public abstract String nome();
 
-    Iterator<Requisicao> criarIterador(List<Requisicao> requisicoes, int andarAtual, Direcao sentido);
+    public abstract Iterador criarIterador(List<Requisicao> requisicoes, int andarAtual, Direcao sentido);
 
-    static EstrategiaEscalonamento criar(String nome) {
+    public static EstrategiaEscalonamento criar(String nome) {
         if (nome.equals("FCFS")) {
             return new EstrategiaFcfs();
         }
@@ -24,7 +24,7 @@ public interface EstrategiaEscalonamento {
         throw new IllegalArgumentException("Algoritmo desconhecido: " + nome);
     }
 
-    default int alvoDoDeslocamento(Requisicao proxima, int andarAtual, Direcao sentido, int ultimoAndar) {
+    public int alvoDoDeslocamento(Requisicao proxima, int andarAtual, Direcao sentido, int ultimoAndar) {
         return proxima.andar();
     }
 }

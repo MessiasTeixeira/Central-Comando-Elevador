@@ -1,12 +1,12 @@
 package elevador.estrategia;
 
+import elevador.iterador.Iterador;
 import elevador.iterador.IteradorScan;
 import elevador.modelo.Direcao;
 import elevador.modelo.Requisicao;
-import java.util.Iterator;
 import java.util.List;
 
-public class EstrategiaScan implements EstrategiaEscalonamento {
+public class EstrategiaScan extends EstrategiaEscalonamento {
 
     @Override
     public String nome() {
@@ -14,7 +14,7 @@ public class EstrategiaScan implements EstrategiaEscalonamento {
     }
 
     @Override
-    public Iterator<Requisicao> criarIterador(List<Requisicao> requisicoes, int andarAtual, Direcao sentido) {
+    public Iterador criarIterador(List<Requisicao> requisicoes, int andarAtual, Direcao sentido) {
         return new IteradorScan(requisicoes, andarAtual, sentido);
     }
 

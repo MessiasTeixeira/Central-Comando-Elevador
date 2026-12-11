@@ -2,10 +2,9 @@ package elevador.iterador;
 
 import elevador.modelo.Requisicao;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
-public class IteradorSstf implements Iterator<Requisicao> {
+public class IteradorSstf implements Iterador {
 
     private final List<Requisicao> restantes;
     private int posicao;
@@ -16,12 +15,12 @@ public class IteradorSstf implements Iterator<Requisicao> {
     }
 
     @Override
-    public boolean hasNext() {
+    public boolean temProximo() {
         return !restantes.isEmpty();
     }
 
     @Override
-    public Requisicao next() {
+    public Requisicao proximo() {
         Requisicao maisProxima = restantes.get(0);
         for (Requisicao requisicao : restantes) {
             int distancia = Math.abs(requisicao.andar() - posicao);
